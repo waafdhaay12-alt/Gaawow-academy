@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gaawow Academy | Student Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#284190",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#261900",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "secondary-fixed-dim": "#fdbc13",
+                        "secondary-fixed": "#ffdea3",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#eaf1ff",
+                        "secondary": "#7a5900",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#303232",
+                        "tertiary-fixed": "#e2e2e2",
+                        "outline-variant": "#c5c5d3",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container-high": "#dce9ff",
+                        "primary": "#001652",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "inverse-surface": "#213145",
+                        "surface-container": "#e5eeff",
+                        "tertiary": "#1b1d1d",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#0a2a7a",
+                        "surface-variant": "#d3e4fe",
+                        "on-primary-fixed": "#00164f",
+                        "surface-tint": "#4259aa",
+                        "outline": "#757682",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#6b4d00",
+                        "background": "#f8f9ff",
+                        "surface": "#f8f9ff",
+                        "on-surface-variant": "#444651",
+                        "on-background": "#0b1c30",
+                        "secondary-container": "#fdbc13",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#7e95ea",
+                        "on-surface": "#0b1c30",
+                        "on-tertiary-container": "#999a9a",
+                        "inverse-primary": "#b6c4ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary-fixed": "#dce1ff",
+                        "on-secondary-fixed-variant": "#5d4200"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "stack-md": "16px",
+                        "margin-desktop": "48px",
+                        "stack-lg": "32px",
+                        "container-max-width": "1440px",
+                        "stack-xs": "4px",
+                        "gutter": "24px",
+                        "stack-sm": "8px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"],
+                        "title-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .canvas-bg {
+            background-color: #F8FAFC;
+        }
+        .card-surface {
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 1rem;
+            transition: all 0.2s ease;
+        }
+        .card-surface:hover {
+            box-shadow: 0px 4px 20px rgba(10, 42, 122, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-surface-bright text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- System Announcement Top Bar -->
+<aside class="w-full flex justify-center items-center py-2 px-4 bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary font-label-sm text-label-sm top-0 z-[60] shadow-sm">
+<span class="material-symbols-outlined mr-2" data-icon="campaign">campaign</span>
+<span class="font-bold underline">System Announcement: Registration for Fall Semester is now open!</span>
+</aside>
+<div class="flex min-h-screen">
+<!-- Sidebar Navigation (Desktop) -->
+<nav class="hidden md:flex fixed left-0 top-0 h-screen w-72 flex-col p-stack-md bg-surface-container-low dark:bg-tertiary-container border-r border-outline-variant dark:border-outline z-50">
+<div class="mb-10 px-4">
+<h1 class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed-dim font-bold">Gaawow</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Student Portal</p>
+</div>
+<div class="flex-1 space-y-2">
+<p class="px-4 text-[10px] uppercase tracking-widest text-outline mb-2 font-bold">Menu</p>
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container rounded-lg font-bold transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-sm text-label-sm">Attendance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="grade">grade</span>
+<span class="font-label-sm text-label-sm">Results</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-label-sm text-label-sm">Assignments</span>
+</a>
+</div>
+<div class="mt-auto pt-6 border-t border-outline-variant/30 space-y-2">
+<div class="flex items-center gap-3 px-4 py-3 mb-4">
+<img alt="Student" class="w-10 h-10 rounded-full border-2 border-primary-container" data-alt="A professional portrait of a confident university student in a clean, modern educational setting. The lighting is bright and airy, reflecting a prestige academic environment with soft blue and white tones. The student is smiling warmly, embodying academic success and empowerment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEQ9T-4yH-2RGZEQpu-Yn1Uh0tSa-UW26gB4pbSFtahPJ_FWeykMhhFzGwz-tgMS9GkMZa8sQTX8sFB-2ipHFJ1JYlioJKVs-wBAqpul5yOw5TxmigzbXlezLfMYoPPC2KwsaWkiLlolLmcIy3adO_MS-4iK33KVH6xA_r-KONJnH1l8HYMaqh2KO2YNk9pc-SPewSM0P-0EPaZiOvosJXpDerDwwZpM5dpYiQIgeP5hHSubV52-cnCtuaRUjliDa-w3oSrMYizFI"/>
+<div>
+<p class="font-bold text-on-surface text-sm">Welcome, Student</p>
+<p class="text-[10px] text-on-surface-variant font-label-sm">Fall Semester 2024</p>
+</div>
+</div>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-error hover:bg-error-container/20 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-sm text-label-sm">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-72 p-6 md:p-margin-desktop canvas-bg min-h-screen">
+<!-- Header Section -->
+<header class="mb-stack-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Academic Dashboard</h2>
+<p class="text-on-surface-variant font-body-md">Empowering your educational journey at Gaawow Academy.</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-bold flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="download">download</span>
+                        ID Card
+                    </button>
+</div>
+</header>
+<!-- Bento Grid Dashboard -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- 1. Profile Overview (4 columns) -->
+<section class="md:col-span-4 flex flex-col gap-gutter">
+<div class="card-surface p-6 flex flex-col items-center text-center">
+<div class="relative mb-4">
+<img alt="Ahmed Mohamed" class="w-32 h-32 rounded-full object-cover border-4 border-surface-container shadow-sm" data-alt="A clean, minimalist headshot of a young male student in professional attire, set against a blurred high-end campus background. The color palette is composed of Gaawow blue and soft whites, with natural daylight creating a crisp, academic look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9jcgQpidH3RhGORnwnQKrdg2QC3ROpqYYK7iWblyaFHEYBF4sezNEkQc_JK0UmU3CK-I9pDb5quY1DiSNQ0ZWbtcsWfID-3p8oaXb2p4Tm6iHIorrADakEtJrfB3gbCdHaGYHlIAhBLy3vwMvZh22kN7Vz-mlG6mF9Rxggyhth0bzkhJEp1_7MNCS9HIdmU-TwsMTmU7BQ8_ryRY4K32eduf-27ABRpzJxpwxIBr9zTo6FWRVw-FU5Ip5T2PmY_wKukwcLXNnlq8"/>
+<div class="absolute bottom-1 right-1 w-6 h-6 bg-secondary-container border-2 border-white rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-on-secondary-container" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<h3 class="font-title-md text-title-md text-primary">Ahmed Mohamed Ali</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-6 tracking-widest">GA_ST_2024_00482</p>
+<div class="w-full bg-surface-container-low rounded-xl p-4 flex flex-col items-center gap-3">
+<img alt="QR Verification" class="w-24 h-24 mix-blend-multiply opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBc-kS809NV6bEhCw73t0z-t41X3WdZ1sICmcQgxxlX1nDPXnHmNC7AUXO66JKlRAWBwFcij8Ilynl0VMgrlAG_Z8Mn0EAmmcw5RF4h4qZj8T9fD0VLBEioY5xNsl3CUTZBICXop3oBQYebn_U7urJgyGz8AWyMaHuC7PUyr-s1s1NmcjmmmdW_D1FGJdtq1AoGS_XSIwaAqOt_fIM79YqXx6KmiPeSi1bQTH8vXVZKo7o9r6p-r4LNhLOMZz5whkY5pKFb88xju7Q"/>
+<span class="text-[10px] font-label-sm text-outline uppercase tracking-tighter">Scan for Campus Access</span>
+</div>
+</div>
+<!-- Course Timeline Card -->
+<div class="card-surface p-6 flex-1">
+<div class="flex items-center justify-between mb-4">
+<h4 class="font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="event">event</span>
+                                Timeline
+                            </h4>
+<span class="text-label-sm text-primary font-bold">Week 12</span>
+</div>
+<div class="space-y-4">
+<div class="flex gap-4 group cursor-pointer">
+<div class="flex flex-col items-center">
+<div class="w-2.5 h-2.5 rounded-full bg-secondary-container ring-4 ring-secondary-container/20"></div>
+<div class="w-0.5 h-full bg-outline-variant group-last:bg-transparent mt-2"></div>
+</div>
+<div class="pb-4">
+<p class="font-bold text-sm">Advanced Algorithms</p>
+<p class="text-xs text-on-surface-variant">Today • 10:30 AM - Room 402</p>
+</div>
+</div>
+<div class="flex gap-4 group cursor-pointer">
+<div class="flex flex-col items-center">
+<div class="w-2.5 h-2.5 rounded-full bg-outline-variant"></div>
+<div class="w-0.5 h-full bg-outline-variant group-last:bg-transparent mt-2"></div>
+</div>
+<div class="pb-4">
+<p class="font-bold text-sm text-on-surface/60">Business Ethics</p>
+<p class="text-xs text-on-surface-variant">Tomorrow • 09:00 AM - Online</p>
+</div>
+</div>
+<div class="flex gap-4 group cursor-pointer">
+<div class="flex flex-col items-center">
+<div class="w-2.5 h-2.5 rounded-full bg-primary-container"></div>
+<div class="w-0.5 h-full bg-transparent mt-2"></div>
+</div>
+<div>
+<p class="font-bold text-sm">Mid-Term Results</p>
+<p class="text-xs text-on-surface-variant">Friday • Released by 5:00 PM</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Academic Progress & Recent Grades (8 columns) -->
+<section class="md:col-span-8 flex flex-col gap-gutter">
+<!-- Metric Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter">
+<div class="card-surface p-6 relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/5 rounded-full transition-transform group-hover:scale-150 duration-500"></div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-2">Attendance</p>
+<div class="flex items-end justify-between">
+<span class="text-4xl font-bold text-primary">94%</span>
+<div class="flex items-center text-green-600 text-xs font-bold bg-green-50 px-2 py-1 rounded">
+<span class="material-symbols-outlined text-xs" data-icon="trending_up">trending_up</span>
+                                    2%
+                                </div>
+</div>
+<div class="mt-4 h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container" style="width: 94%"></div>
+</div>
+</div>
+<div class="card-surface p-6 relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-secondary-container/10 rounded-full transition-transform group-hover:scale-150 duration-500"></div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-2">Current GPA</p>
+<div class="flex items-end justify-between">
+<span class="text-4xl font-bold text-primary">3.82</span>
+<span class="text-xs font-bold text-on-surface-variant bg-surface-container px-2 py-1 rounded">Scale 4.0</span>
+</div>
+<p class="mt-4 text-[10px] text-on-surface-variant font-medium">Top 5% of your class</p>
+</div>
+<div class="card-surface p-6 relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-error-container/10 rounded-full transition-transform group-hover:scale-150 duration-500"></div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-2">Assignments</p>
+<div class="flex items-end justify-between">
+<span class="text-4xl font-bold text-primary">03</span>
+<span class="text-xs font-bold text-error bg-error-container/30 px-2 py-1 rounded">Pending</span>
+</div>
+<p class="mt-4 text-[10px] text-on-surface-variant font-medium">Next due in 48 hours</p>
+</div>
+</div>
+<!-- Recent Grades Table -->
+<div class="card-surface flex-1 flex flex-col overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center">
+<h4 class="font-bold text-primary">Recent Grade Submissions</h4>
+<a class="text-primary font-bold text-sm hover:underline" href="#">View All Records</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-primary text-on-primary">
+<tr>
+<th class="px-6 py-4 font-label-sm text-label-sm uppercase tracking-wider">Subject Name</th>
+<th class="px-6 py-4 font-label-sm text-label-sm uppercase tracking-wider">Exam Type</th>
+<th class="px-6 py-4 font-label-sm text-label-sm uppercase tracking-wider">Date</th>
+<th class="px-6 py-4 font-label-sm text-label-sm uppercase tracking-wider text-center">Grade</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-bold text-sm">Data Structures &amp; Algorithms</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Mid-Term Exam</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Oct 12, 2024</td>
+<td class="px-6 py-4 text-center">
+<span class="bg-secondary-container text-on-secondary-container font-bold px-3 py-1 rounded-full text-xs">A+</span>
+</td>
+</tr>
+<tr class="bg-surface-container-lowest hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-bold text-sm">Corporate Finance</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Case Study Analysis</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Oct 10, 2024</td>
+<td class="px-6 py-4 text-center">
+<span class="bg-surface-container text-primary font-bold px-3 py-1 rounded-full text-xs">B</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-bold text-sm">Database Management Systems</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Weekly Quiz #4</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Oct 08, 2024</td>
+<td class="px-6 py-4 text-center">
+<span class="bg-secondary-container text-on-secondary-container font-bold px-3 py-1 rounded-full text-xs">A</span>
+</td>
+</tr>
+<tr class="bg-surface-container-lowest hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-bold text-sm">Operating Systems</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Final Presentation</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Sep 30, 2024</td>
+<td class="px-6 py-4 text-center">
+<span class="bg-secondary-container text-on-secondary-container font-bold px-3 py-1 rounded-full text-xs">A-</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Institutional Message / CTA -->
+<div class="rounded-xl bg-primary p-8 text-on-primary flex flex-col md:flex-row items-center gap-8 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/4"></div>
+<div class="relative z-10">
+<h5 class="text-2xl font-bold mb-2">Next Step: Exam Registration</h5>
+<p class="text-on-primary/80 max-w-md mb-6">Final semester examinations are scheduled to begin on December 15th. Ensure all prerequisites are met by the end of this month.</p>
+<button class="bg-secondary-container text-primary px-8 py-3 rounded-lg font-bold hover:scale-105 active:scale-95 transition-all">
+                                Apply for Examination
+                            </button>
+</div>
+<div class="hidden md:block relative z-10 ml-auto">
+<img alt="Students Collaborating" class="w-64 h-40 object-cover rounded-lg shadow-2xl border-4 border-white/10" data-alt="A group of diverse university students collaborating in a high-tech library setting. The atmosphere is studious and inspiring, with warm light contrasting against the cool professional blues of the Academy branding. The image conveys teamwork, modern learning, and institutional prestige." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4JJcGD6OXPawbB_nBU_fGWzvHgWCi6yeyZuVZXvLgqaPkvB0T3gADfhTD2YmmQTqpThqGxWiXFcjZrO-9zO7RpiYKb0FHkmtUNo1JsNAMGCUhVoQ-xlnG4dm5RyDc9IMF52U4RkTI6q_rsMDGm2FJrZyU-rtk2o9_YmS3TEC3mC3hI9kcGJkk7f1dClaqNlTRegf0h1W0lkuE8H1MIJnwmCR3bKz77KSkiHUhH26gqHK1lOwccruvzA9cC2v7sBQ4roJiE4hWzpU"/>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer for Desktop Main Content -->
+<footer class="mt-stack-lg pt-stack-lg border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center text-on-surface-variant text-sm gap-4">
+<p>© 2024 Gaawow Academy. Ilayska Aqoonta iyo Xirfadda.</p>
+<div class="flex gap-6">
+<a class="hover:text-primary transition-colors" href="#">Student Handbook</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Help Desk</a>
+</div>
+</footer>
+</main>
+</div>
+<!-- Mobile Bottom Navigation -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface-container-lowest border-t border-outline-variant flex justify-around p-3 z-50">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="text-[10px]">Attendance</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="grade">grade</span>
+<span class="text-[10px]">Results</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="text-[10px]">Tasks</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px]">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for card depth
+        document.querySelectorAll('.card-surface').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0px)';
+            });
+        });
+
+        // Dynamic greeting based on time of day
+        const updateGreeting = () => {
+            const hour = new Date().getHours();
+            const header = document.querySelector('header p');
+            if (header) {
+                if (hour < 12) header.innerText = "Good Morning, Ahmed. Ready for your classes?";
+                else if (hour < 18) header.innerText = "Good Afternoon, Ahmed. Keep up the academic momentum!";
+                else header.innerText = "Good Evening, Ahmed. Don't forget to review today's lectures.";
+            }
+        };
+        updateGreeting();
+    </script>
+</body></html>
